@@ -9,7 +9,7 @@ dependencies = [
     "bitsandbytes>=0.50.2",
     "huggingface-hub>=2.3.0",
     "ipykernel>=7.4.0",
-    "llm-sandbox>=0.3.46",
+    "llm-sandbox[docker]>=0.3.46",
     "torch>=2.14.1",
     "transformers>=5.20.2",
 ]
