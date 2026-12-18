@@ -89,3 +89,8 @@ LangGraph/graph.json
 
 *.claude
 *.venv
+
+# ======================
+# XML files
+# ======================
+*.xml
