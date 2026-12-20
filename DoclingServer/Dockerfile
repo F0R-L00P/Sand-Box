@@ -1,8 +1,20 @@
-# Base operating system with Python installed
+# Base image
 FROM python:3.13-slim
 
-# Set the working directory inside the container
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# Set the working directory
 WORKDIR /app
 
-# Display GPU information when the container starts
-CMD ["nvidia-smi"]
+# Copy dependency configuration
+COPY pyproject.toml .
+
+# Install dependencies
+RUN uv sync
+
+# Copy our Python script into the image
+COPY app.py /app/app.py
+
+# Execute our Python application
+CMD ["uv", "run", "python", "app.py"]

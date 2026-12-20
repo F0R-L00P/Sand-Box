@@ -1,0 +1,17 @@
+[project]
+name = "docling-server"
+version = "0.1.0"
+description = "Document ingestion and retrieval server"
+requires-python = ">=3.13"
+
+dependencies = [
+    "torch>=2.14.1",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
