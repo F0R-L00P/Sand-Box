@@ -1,8 +1,11 @@
-# Base operating system with Python installed
+# Base image
 FROM python:3.13-slim
 
-# Set the working directory inside the container
+# Set the working directory
 WORKDIR /app
 
-# Display GPU information when the container starts
-CMD ["nvidia-smi"]
+# Copy our Python script into the image
+COPY app.py /app/app.py
+
+# Execute our Python script when the container starts
+CMD ["python", "app.py"]
