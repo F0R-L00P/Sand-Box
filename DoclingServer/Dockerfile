@@ -1,5 +1,4 @@
 # Base image
-# Base image
 FROM python:3.13-slim
 
 # Install uv
@@ -15,7 +14,7 @@ COPY pyproject.toml .
 RUN uv sync
 
 # Copy our Python script into the image
-COPY app.py /app/app.py
+COPY app.py database.py /app/
 
 # Execute our Python application
 CMD ["uv", "run", "python", "app.py"]
